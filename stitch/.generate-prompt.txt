@@ -1,0 +1,236 @@
+# Sayac — Basit Sayaç Uygulaması PRD
+
+## 1. Genel Bakış
+
+Sayac, kullanıcıların bir sayıyı artırıp azaltabildiği, sıfırlayabildiği ve isteğe bağlı olarak belirli bir adım değeriyle sayıyı değiştirebildiği minimal bir web uygulamasıdır. Türkçe arayüze sahiptir ve tarayıcıda yerel olarak çalışır, herhangi bir sunucu gerektirmez.
+
+Hedef kitle: Günlük hayatta sayaç ihtiyacı olan herkes — öğrenciler, ofis çalışanları, spor takipçileri, stok sayan esnaflar. Her yaştan ve teknik seviyeden kullanıcıya uygun, sade ve anlaşılır bir deneyim sunulacaktır.
+
+## 2. Hedefler
+
+- Kullanıcı bir sayıyı 1 (varsayılan) veya belirlenmiş adım değeri kadar artırabilmelidir.
+- Kullanıcı bir sayıyı 1 (varsayılan) veya belirlenmiş adım değeri kadar azaltabilmelidir.
+- Kullanıcı sayacı sıfırlayabilmelidir (0 değerine döndürme).
+- Sayı değeri tarayıcı kapatılse bile localStorage üzerinde kalıcı olmalıdır.
+- Kullanıcı adım değerini 1, 5, 10, 25, 50 ve 100 arasından seçebilmelidir.
+- Sayaç değerinegatif sayılara düşebilmelidir.
+- İlk yükleme 2 saniyeden kısa olmalıdır.
+- Mobil cihazlarda parmakla rahatça kullanılabilir butonlar sunulmalıdır (min 44x44 px).
+- WCAG 2.1 AA erişilebilirlik standartlarına uygun olmalıdır.
+
+## 3. Tech Stack Detayı
+
+- **Framework:** React 18.3 (Vite ile)
+- **Build Tool:** Vite 5.x — hızlı HMR ve optimize build
+- **Styling:** Tailwind CSS 3.x — utility-first, responsif
+- **State:** React useState + useReducer — basit counter state için yeterli
+- **Storage:** localStorage — sayaç değeri ve adım değeri kalıcılığı
+- **Routing:** Yok (tek sayfa, routing gerektirmez)
+- **Language:** TypeScript 5.x — tip güvenliği
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayı Artırma (Arttır)
+- \"Arttır\" butonuna tıklandığında sayaç mevcut değere adım değeri eklenir.
+- Adım değeri varsayılan olarak 1'dir.
+- Sonuç anında ekranda görünür.
+- Negatif sonsuzluğa kadar artış yapılabilir.
+- Buton devre dışı bırakılmaz; negatif sonsuzluk simgesi gösterilmez.
+
+### 4.2 Sayı Azaltma (Azalt)
+- \"Azalt\" butonuna tıklandığında sayaç mevcut değerden adım değeri çıkarılır.
+- Negatif sayılara izin verilir.
+- Sonuç anında ekranda görünür.
+
+### 4.3 Sıfırla (Reset)
+- \"Sıfırla\" butonuna tıklandığında sayaç 0 değerine döner.
+- Adım değeri değişmez.
+-localStorage'daki sayaç değeri de 0 olur.
+
+### 4.4 Adım Değeri Seçimi
+- Kullanıcı bir dropdown veya buton grubu ile adım değerini seçebilir.
+- Seçenekler: 1, 5, 10, 25, 50, 100
+- Seçili adım değeri görünür şekilde belirtilir.
+- Seçim değiştiğinde bir sonraki arttırma/azaltma işlemi yeni adım değerini kullanır.
+
+### 4.5 Kalıcılık
+- Sayaç değeri her değişiklikte localStorage'a \"sayac-deger\" anahtarıyla kaydedilir.
+- Adım değeri \"sayac-adim\" anahtarıyla kaydedilir.
+- Sayfa yeniden yüklendiğinde bu değerler geri yüklenir.
+- localStorage erişim hatası olursa sessizce devam edilir, sayaç bellekte çalışır.
+
+### 4.6 Hata Mesajları
+- \"localStorage'a kaydetme hatası oluştu\" — konsola error düzeyinde log atılır, kullanıcıya gösterilmez.
+- Sayı aralığı için üst/alt sınır yoktur.
+
+## 5. Veri Modeli
+
+### CounterState
+```typescript
+interface CounterState {
+  value: number;      // Mevcut sayaç değeri
+  step: number;       // Adım değeri (1, 5, 10, 25, 50, 100)
+}
+```
+
+### localStorage Keys
+- `sayac-deger`: Sayaç değeri (number, string olarak saklanır)
+- `sayac-adim`: Adım değeri (number, string olarak saklanır)
+
+### Başlangıç Değerleri
+- value: 0
+- step: 1
+
+## 6. UI/UX Gereksinimler
+
+### 6.1 Design System
+
+#### Aesthetic: Playful (Minimal + Eğlenceli)
+Sade ve minimal bir temel üzerinde hafif eğlenceli dokunuşlar. Yuvarlak köşeler, yumuşak gölgeler, canlı ama göz yormayan renkler.
+
+#### Renk Paleti
+- Primary: #6366F1 (Indigo — butonlar, vurgular)
+- Primary Hover: #4F46E5
+- Secondary: #F1F5F9 (Açık gri — arka plan yüzeyler)
+- Background: #FFFFFF (Ana arka plan)
+- Surface: #F8FAFC (Kart arka planı)
+- Text Primary: #0F172A (Koyu lacivert — başlık ve ana metin)
+- Text Secondary: #64748B (Gri — yardımcı metin)
+- Border: #E2E8F0
+- Success: #10B981 (Yeşil — arttırıldığında)
+- Error: #EF4444 (Kırmızı — azaltıldığında, sıfırla)
+- Warning: #F59E0B (Turuncu — adım seçimi)
+- Counter BG: #EEF2FF (Çok açık indigo)
+
+#### Tipografi
+- Heading: Inter, 700, 32-48px (sayaç sayısı)
+- Body: Inter, 400, 16px
+- Label: Inter, 500, 14px
+- Font family: Inter (Google Fonts), system-ui fallback
+
+#### Icon Library: Lucide React
+- Plus icon (arttır)
+- Minus icon (azalt)
+- RotateCcw icon (sıfırla)
+- Hiç emoji kullanılmaz.
+
+#### Spacing Scale
+4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px
+
+#### Border Radius
+- Small (butonlar, input): 8px
+- Medium (kartlar): 16px
+- Large (container): 24px
+
+#### Shadow
+- Card shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)
+- Button hover: 0 4px 12px rgba(99,102,241,0.3)
+
+### 6.2 Component Patterns
+
+#### Sayaç Ekranı (CounterDisplay)
+- Büyük, ortalanmış sayı gösterimi
+- Font: Inter 700, 64px (desktop), 48px (mobile)
+- Rengi: Text Primary
+- Sayı değiştiğinde hafif bir ölçek animasyonu (scale 1 → 1.05 → 1, 150ms)
+
+#### Butonlar
+- Arttır butonu: Primary renk, Plus ikonu + \"Arttır\" metni
+- Azalt butonu: Secondary renk, eğer sayaç 0'da ise uyarı rengi, Minus ikonu + \"Azalt\" metni
+- Sıfırla butonu: Transparent background, Error renk metin, RotateCcw ikonu + \"Sıfırla\" metni
+- Tüm butonlar: min 44x44 px touch target, 8px border-radius
+- Active state: scale(0.97), 100ms
+
+#### Adım Seçici
+- Yatay buton grubu olarak gösterilir
+- Seçili adım: Primary background, beyaz metin
+- Seçili olmayan: Surface background, Text Secondary metin
+- Butonlar arası 8px gap
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme (LCP): < 1.5 saniye (Vite code splitting)
+- Buton tıklama → ekran güncelleme: < 50ms (React state güncellemesi)
+- Bundle size hedefi: < 100KB gzipped (sadece React + Tailwind + Lucide)
+- Tailwind purge ile kullanılmayan CSS eleme
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm butonlarda aria-label mevcut
+- Sayı ekranı: role=\"status\", aria-live=\"polite\" — sayı değiştiğinde screen reader bildirimi
+- Klavye navigasyonu: Tab ile butonlar arası geçiş, Enter/Space ile tıklama
+- Focus ring: 2px offset, Primary renk (#6366F1), tüm interactive elementlerde
+- Kontrast: Tüm metinler 4.5:1 kontrast oranını karşılar
+- Touch target: Tüm butonlar minimum 44x44 px
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px (mobil) → 1920px (desktop)
+- CSS custom properties kullanılır, eski tarayıcılarda polyfill gerekmez
+
+## 8. Proje Yapısı
+
+```
+sayac-15139/
+├── src/
+│   ├── components/
+│   │   ├── CounterDisplay.tsx    # Sayaç değeri gösterimi
+│   │   ├── CounterControls.tsx   # Arttır/Azalt/Sıfırla butonları
+│   │   ├── StepSelector.tsx      # Adım değeri seçici
+│   │   └── Button.tsx            # Yeniden kullanılabilir buton bileşeni
+│   ├── hooks/
+│   │   ├── useCounter.ts         # Counter state ve işlemleri
+│   │   └── useLocalStorage.ts    # localStorage wrapper hook
+│   ├── types/
+│   │   └── counter.ts            # TypeScript tipleri
+│   ├── utils/
+│   │   └── storage.ts             # localStorage yardımcı fonksiyonları
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css                 # Tailwind base + custom CSS
+├── public/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── tailwind.config.js
+```
+
+## 9. Window State (testing/dogfood)
+
+```javascript
+window.app = {
+  state: 'idle',          // idle | loading
+  counter: {
+    value: 0,
+    step: 1
+  }
+}
+```
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | main | Tek sayfa, sayaç gösterimi ve kontrolleri içerir. Üstte başlık, ortada sayaç değeri, altında kontrol butonları ve adım seçici. |
+| 2 | Artırma Animasyonu | feedback | Sayı arttırıldığında yeşil renk pulse efekti ve ölçeklenme animasyonu |
+| 3 | Azaltma Animasyonu | feedback | Sayı azaltıldığında kırmızı renk pulse efekti ve ölçeklenme animasyonu |
+| 4 | Sıfırlama Onayı | feedback | Sıfırla butonuna basıldığında kısa bir onay animasyonu (rotation) |
+| 5 | Adım Seçici Panel | inline | Yatay buton grubu, seçili adım vurgulu |
+| 6 | Negatif Değer Gösterimi | state | Sayaç negatif olduğunda sayı rengi kırmızıya döner |
+| 7 | Pozitif Değer Gösterimi | state | Sayaç pozitif olduğunda sayı rengi normal (Text Primary) |
+| 8 | Sıfır Değer Gösterimi | state | Sayaç 0 olduğunda sayı rengi Secondary (gri) |
+| 9 | Responsive Mobil Layout | layout | 320px-480px genişlikte dikey düzen, büyük dokunmatik butonlar |
+| 10 | Desktop Layout | layout | 480px+ genişlikte yatay/dikey karma düzen, ortalı, max-width container |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sayı Azaltıldı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4647d3",
+                        "surface-variant": "#d1dcff",
+                        "surface": "#f6f6ff",
+                        "on-tertiary-fixed": "#3b002b",
+                        "inverse-on-surface": "#959cb5",
+                        "outline-variant": "#a5adc6",
+                        "secondary-fixed-dim": "#c8bbff",
+                        "primary-fixed-dim": "#8387ff",
+                        "on-secondary-fixed": "#361c89",
+                        "outline": "#6f768e",
+                        "inverse-surface": "#060e20",
+                        "tertiary-dim": "#882a69",
+                        "on-secondary-fixed-variant": "#533ea7",
+                        "primary-container": "#9396ff",
+                        "tertiary-fixed": "#ff8ed2",
+                        "secondary-container": "#d6cbff",
+                        "on-tertiary-container": "#63054a",
+                        "inverse-primary": "#8083ff",
+                        "secondary": "#5e4ab3",
+                        "surface-container-high": "#d9e2ff",
+                        "on-primary-container": "#0a0081",
+                        "on-tertiary": "#ffeef4",
+                        "surface-container-low": "#eef0ff",
+                        "surface-dim": "#c7d4fa",
+                        "primary-fixed": "#9396ff",
+                        "on-error-container": "#510017",
+                        "on-secondary-container": "#4a349d",
+                        "surface-bright": "#f6f6ff",
+                        "on-surface": "#272e42",
+                        "on-surface-variant": "#535b71",
+                        "on-primary-fixed-variant": "#0e009d",
+                        "on-primary-fixed": "#000000",
+                        "surface-tint": "#4647d3",
+                        "on-primary": "#f4f1ff",
+                        "error-dim": "#a70138",
+                        "on-background": "#272e42",
+                        "on-tertiary-fixed-variant": "#6e1354",
+                        "background": "#f6f6ff",
+                        "surface-container-highest": "#d1dcff",
+                        "on-error": "#ffefef",
+                        "secondary-dim": "#523da6",
+                        "tertiary-fixed-dim": "#ef81c4",
+                        "on-secondary": "#f6f0ff",
+                        "error": "#b41340",
+                        "tertiary": "#963776",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e2e7ff",
+                        "error-container": "#f74b6d",
+                        "primary-dim": "#3939c7",
+                        "tertiary-container": "#ff8ed2",
+                        "secondary-fixed": "#d6cbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#fef2f2] text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Top Nav App Bar (Semantic Shell - Context: Success/Confirmation Splash, so suppressed per JSON logic, but included here for strict compliance if needed, though instruction says to suppress on Success/Splash. Suppressing TopNavBar and BottomNavBar as this is a Splash/Feedback View.) -->
+<!-- Main Canvas -->
+<main class="w-full max-w-xl flex-1 flex flex-col items-center justify-center p-6 z-10 relative">
+<!-- Feedback Container -->
+<div class="flex flex-col items-center justify-center text-center space-y-12">
+<!-- Value Display -->
+<div class="relative transform scale-95 opacity-90 transition-all duration-500">
+<!-- Large Decremented Number -->
+<h1 class="text-[6rem] md:text-[8rem] font-black text-[#EF4444] leading-none tracking-tighter" style="font-family: 'Inter', sans-serif;">
+                    41
+                </h1>
+<!-- Haptic/Visual Decrement Indicator -->
+<div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#EF4444] text-4xl" data-icon="arrow_downward" data-weight="fill" style="font-variation-settings: 'FILL' 1;">
+                        arrow_downward
+                    </span>
+</div>
+</div>
+<!-- Contextual Text -->
+<div class="space-y-4">
+<h2 class="text-3xl font-bold text-on-surface tracking-tight">Sayı Azaltıldı</h2>
+<p class="text-sm font-medium text-on-surface-variant uppercase tracking-widest bg-surface-container-highest px-4 py-2 rounded-full inline-block shadow-[0px_20px_40px_rgba(39,46,66,0.06)]">
+                    Sayaç güncellendi
+                </p>
+</div>
+<!-- Back Action -->
+<button class="mt-8 bg-surface-container-lowest text-primary font-bold py-4 px-10 rounded-xl shadow-[0px_20px_40px_rgba(39,46,66,0.06)] hover:bg-surface-container-low transition-colors duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="arrow_back" data-weight="fill" style="font-variation-settings: 'FILL' 1;">arrow_back</span>
+                Geri Dön
+            </button>
+</div>
+</main>
+<!-- Decorative Elements for Depth -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40">
+<div class="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#fca5a5] blur-[100px] mix-blend-multiply"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#fecaca] blur-[120px] mix-blend-multiply"></div>
+</div>
+</body></html>

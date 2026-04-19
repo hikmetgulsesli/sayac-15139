@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sayac - Ana Sayfa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4647d3",
+                        "surface-variant": "#d1dcff",
+                        "surface": "#f6f6ff",
+                        "on-tertiary-fixed": "#3b002b",
+                        "inverse-on-surface": "#959cb5",
+                        "outline-variant": "#a5adc6",
+                        "secondary-fixed-dim": "#c8bbff",
+                        "primary-fixed-dim": "#8387ff",
+                        "on-secondary-fixed": "#361c89",
+                        "outline": "#6f768e",
+                        "inverse-surface": "#060e20",
+                        "tertiary-dim": "#882a69",
+                        "on-secondary-fixed-variant": "#533ea7",
+                        "primary-container": "#9396ff",
+                        "tertiary-fixed": "#ff8ed2",
+                        "secondary-container": "#d6cbff",
+                        "on-tertiary-container": "#63054a",
+                        "inverse-primary": "#8083ff",
+                        "secondary": "#5e4ab3",
+                        "surface-container-high": "#d9e2ff",
+                        "on-primary-container": "#0a0081",
+                        "on-tertiary": "#ffeef4",
+                        "surface-container-low": "#eef0ff",
+                        "surface-dim": "#c7d4fa",
+                        "primary-fixed": "#9396ff",
+                        "on-error-container": "#510017",
+                        "on-secondary-container": "#4a349d",
+                        "surface-bright": "#f6f6ff",
+                        "on-surface": "#272e42",
+                        "on-surface-variant": "#535b71",
+                        "on-primary-fixed-variant": "#0e009d",
+                        "on-primary-fixed": "#000000",
+                        "surface-tint": "#4647d3",
+                        "on-primary": "#f4f1ff",
+                        "error-dim": "#a70138",
+                        "on-background": "#272e42",
+                        "on-tertiary-fixed-variant": "#6e1354",
+                        "background": "#f6f6ff",
+                        "surface-container-highest": "#d1dcff",
+                        "on-error": "#ffefef",
+                        "secondary-dim": "#523da6",
+                        "tertiary-fixed-dim": "#ef81c4",
+                        "on-secondary": "#f6f0ff",
+                        "error": "#b41340",
+                        "tertiary": "#963776",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e2e7ff",
+                        "error-container": "#f74b6d",
+                        "primary-dim": "#3939c7",
+                        "tertiary-container": "#ff8ed2",
+                        "secondary-fixed": "#d6cbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .hero-counter {
+            font-size: 8rem; /* Custom large size for emphasis */
+            line-height: 1;
+            font-weight: 900;
+            color: theme('colors.on-surface');
+        }
+        @media (min-width: 768px) {
+            .hero-counter {
+                font-size: 12rem;
+            }
+        }
+        .ambient-shadow {
+            box-shadow: 0px 20px 40px rgba(39, 46, 66, 0.06);
+        }
+        .bg-primary-gradient {
+            background-image: linear-gradient(135deg, theme('colors.primary'), theme('colors.primary-container'));
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-[#f6f6ff] dark:bg-slate-950 font-['Inter'] font-bold text-sm tracking-widest uppercase docked full-width top-0 no-border bg-gradient-to-b from-[#eef0ff] to-transparent dark:from-slate-900 flat no-shadows flex justify-between items-center w-full px-6 py-4 max-w-xl mx-auto z-40">
+<div class="text-2xl font-black tracking-tighter text-indigo-700 dark:text-indigo-400">Sayac</div>
+<!-- Navigation Container -->
+<nav class="hidden md:flex gap-6 items-center">
+<!-- Counter is active based on context -->
+<a class="text-indigo-700 dark:text-indigo-400 font-bold hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200" href="#">Counter</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200" href="#">History</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200" href="#">Stats</a>
+</nav>
+<div class="flex items-center gap-4">
+<button aria-label="Settings" class="text-indigo-600 dark:text-indigo-400 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-6 w-full max-w-xl mx-auto pb-32 md:pb-6 relative">
+<!-- Counter Area -->
+<div class="flex flex-col items-center justify-center w-full mb-12 relative z-10">
+<div class="hero-counter tracking-tighter mb-8">
+                0
+            </div>
+<!-- Primary Actions (Arttır / Azalt) -->
+<div class="flex items-center justify-center gap-6 w-full max-w-sm">
+<!-- Azalt Button -->
+<button aria-label="Azalt" class="w-16 h-16 rounded-full bg-surface-container-highest text-primary flex items-center justify-center hover:opacity-90 active:scale-95 active:bg-surface-variant transition-all duration-200 ambient-shadow">
+<span class="material-symbols-outlined text-3xl" data-icon="remove">remove</span>
+</button>
+<!-- Arttır Button -->
+<button aria-label="Arttır" class="w-24 h-24 rounded-full bg-primary-gradient text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 active:bg-primary-dim transition-all duration-200 ambient-shadow shadow-[0_20px_40px_rgba(70,71,211,0.2)]">
+<span class="material-symbols-outlined text-5xl" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</div>
+<!-- Secondary Actions & Controls Container -->
+<div class="w-full max-w-sm flex flex-col gap-8 items-center z-10">
+<!-- Sıfırla (Reset) Button -->
+<button aria-label="Sıfırla" class="flex items-center gap-2 text-error font-medium text-sm tracking-widest uppercase hover:opacity-80 active:scale-95 transition-all py-2 px-4 rounded-full">
+<span class="material-symbols-outlined text-xl" data-icon="refresh">refresh</span>
+                Sıfırla
+            </button>
+<!-- Step Selector Group -->
+<div class="w-full bg-surface-container-high rounded-full p-2 flex justify-between items-center ambient-shadow relative">
+<!-- Background highlight for active state (simulated for '1' currently) -->
+<div class="absolute bg-surface-container-lowest shadow-sm rounded-md w-10 h-10 top-2 left-2 z-0"></div>
+<button class="w-10 h-10 rounded-md font-bold text-sm text-primary flex items-center justify-center z-10 relative hover:bg-surface-container-highest transition-colors">1</button>
+<button class="w-10 h-10 rounded-md font-medium text-on-surface-variant flex items-center justify-center z-10 hover:bg-surface-container-highest transition-colors">5</button>
+<button class="w-10 h-10 rounded-md font-medium text-on-surface-variant flex items-center justify-center z-10 hover:bg-surface-container-highest transition-colors">10</button>
+<button class="w-10 h-10 rounded-md font-medium text-on-surface-variant flex items-center justify-center z-10 hover:bg-surface-container-highest transition-colors">25</button>
+<button class="w-10 h-10 rounded-md font-medium text-on-surface-variant flex items-center justify-center z-10 hover:bg-surface-container-highest transition-colors">50</button>
+<button class="w-10 h-10 rounded-md font-medium text-on-surface-variant flex items-center justify-center z-10 hover:bg-surface-container-highest transition-colors">100</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component) - Visible only on mobile -->
+<nav class="md:hidden bg-[#ffffff]/80 dark:bg-slate-900/80 backdrop-blur-xl font-['Inter'] font-bold text-[10px] uppercase tracking-wider docked full-width bottom-0 rounded-t-[2rem] tonal-shift bg-[#eef0ff] dark:bg-slate-800 shadow-[0px_-20px_40px_rgba(39,46,66,0.06)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3">
+<!-- History Tab (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-all duration-300 ease-out w-1/3" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="history">history</span>
+<span>History</span>
+</a>
+<!-- Counter Tab (Active Context) -->
+<a class="flex flex-col items-center justify-center bg-indigo-600 text-white rounded-2xl px-6 py-2 shadow-lg shadow-indigo-200 dark:shadow-none hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-all duration-300 ease-out w-1/3 transform -translate-y-4" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span>Counter</span>
+</a>
+<!-- Stats Tab (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-all duration-300 ease-out w-1/3" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="leaderboard">leaderboard</span>
+<span>Stats</span>
+</a>
+</nav>
+</body></html>
